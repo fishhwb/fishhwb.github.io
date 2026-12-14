@@ -166,13 +166,12 @@
 <script src="assets/extras.js" defer></script>
 <script src="assets/fish-alive.js?v=1" defer></script>
 
-<div class="gauge" aria-hidden="true"><div class="read"><b id="depth">0 m</b><span id="zone">sunlight zone</span></div><div class="track"><div class="dot" id="dot"></div></div></div>
 <script>
 (function(){
-  var MAX=4500,gauge=document.querySelector('.gauge'),head=document.querySelector('.site-head'),out=document.getElementById('depth'),zone=document.getElementById('zone'),dot=document.getElementById('dot'),marks=[].slice.call(document.querySelectorAll('[data-depth]')),pins=[];
+  var MAX=4500,head=document.querySelector('.site-head'),marks=[].slice.call(document.querySelectorAll('[data-depth]')),pins=[];
   function measure(){pins=marks.filter(function(el){return el.offsetParent!==null;}).map(function(el){return[el.getBoundingClientRect().top+scrollY,+el.dataset.depth];});pins.push([document.documentElement.scrollHeight,MAX]);}
   function depthAt(y){for(var i=1;i<pins.length;i++){if(y<pins[i][0]){var a=pins[i-1],b=pins[i];return a[1]+(b[1]-a[1])*Math.max(0,(y-a[0])/(b[0]-a[0]));}}return MAX;}
-  function update(){var bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2,d=bottom?MAX:Math.round(depthAt(scrollY+innerHeight*.4));out.textContent=d.toLocaleString('en')+' m';zone.textContent=d<200?'sunlight zone':d<1000?'twilight zone':d<4000?'midnight zone':'the abyss';dot.style.top=(d/MAX*100)+'%';window.fishDepth=d;dispatchEvent(new CustomEvent('depth',{detail:{depth:d,zone:zone.textContent,bottom:bottom}}));var deep=d>=200;gauge.classList.toggle('deep',deep);head.classList.toggle('deep',deep);}
+  function update(){var bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2,d=bottom?MAX:Math.round(depthAt(scrollY+innerHeight*.4)),zone=d<200?'sunlight zone':d<1000?'twilight zone':d<4000?'midnight zone':'the abyss';window.fishDepth=d;dispatchEvent(new CustomEvent('depth',{detail:{depth:d,zone:zone,bottom:bottom}}));head.classList.toggle('deep',d>=200);}
   var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;update();});}},{passive:true});addEventListener('resize',function(){measure();update();});addEventListener('load',function(){measure();update();});if('ResizeObserver'in window)new ResizeObserver(function(){measure();update();}).observe(document.body);measure();update();
 })();
 </script>

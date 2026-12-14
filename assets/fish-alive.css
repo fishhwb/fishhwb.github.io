@@ -3,7 +3,8 @@
    dive from the sunny surface to the abyss; this layer makes the water move:
    caustic light near the surface, a depth-reactive vignette, sonar pings on
    the zone banners, spotlight/tilt cards, scroll reveal, a dive-progress
-   bar in the header, and bubbles where you click.
+   bar in the header, and bubbles where you click. (No depth metre: the
+   dive is felt through the gradient, not read off a gauge.)
 
    Everything animates transform/opacity/background-position only. Motion
    stops for reduced-motion, hidden tabs and low-power devices (.alive-lite),
@@ -212,22 +213,6 @@ section:hover .sec-head h2{letter-spacing:.005em}
 .project-filter button:hover{transform:translateY(-2px)}
 .project-filter button:active{transform:translateY(0) scale(.96)}
 
-/* ---- depth gauge ---------------------------------------------------------- */
-.gauge .track{
-  width:3px;opacity:.9;border-radius:99px;
-  background:linear-gradient(180deg,rgba(255,207,63,.8),rgba(105,231,255,.8),rgba(255,43,145,.9));
-  box-shadow:0 0 14px rgba(105,231,255,.35);
-}
-.gauge .dot{
-  box-shadow:0 0 0 0 rgba(105,231,255,.65),0 0 14px rgba(105,231,255,.9);
-  animation:alive-gauge-pulse 2.2s ease-out infinite;
-}
-@keyframes alive-gauge-pulse{
-  0%{box-shadow:0 0 0 0 rgba(105,231,255,.65),0 0 14px rgba(105,231,255,.9)}
-  70%{box-shadow:0 0 0 10px rgba(105,231,255,0),0 0 14px rgba(105,231,255,.9)}
-  100%{box-shadow:0 0 0 0 rgba(105,231,255,0),0 0 14px rgba(105,231,255,.9)}
-}
-
 /* ---- buddy halo ------------------------------------------------------------ */
 .buddy-head{position:relative}
 .buddy-head::before{
@@ -277,7 +262,7 @@ body.alive-hidden .surface::before,body.alive-hidden #stream::before,
 body.alive-hidden .snow::before,body.alive-hidden .zone::before,
 body.alive-hidden .zone::after,body.alive-hidden .sticker::before,
 body.alive-hidden .sticker::after,body.alive-hidden .sticker img,
-body.alive-hidden .buddy-head::before,body.alive-hidden .gauge .dot{
+body.alive-hidden .buddy-head::before{
   animation-play-state:paused!important;
 }
 body.alive-lite .surface::before,body.alive-lite #stream::before,
@@ -286,7 +271,7 @@ body.alive-lite .snow::before{animation:none}
 
 @media (prefers-reduced-motion:reduce){
   .surface::before,#stream::before,.snow::before,.zone::before,.zone::after,
-  .sticker::before,.sticker::after,.sticker img,.buddy-head::before,.gauge .dot{
+  .sticker::before,.sticker::after,.sticker img,.buddy-head::before{
     animation:none!important;
   }
   html.alive-js .alive-reveal{opacity:1;transform:none}

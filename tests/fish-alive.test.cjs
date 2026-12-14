@@ -45,4 +45,11 @@ for (const [selector, from, to] of chain) {
     `${selector} gradient runs ${from} → ${to}`);
 }
 
+// No visible depth metre — but the depth event stays, because the sea life,
+// header theme and alive vignette/dive bar all listen to it.
+assert(!index.includes('class="gauge"'), 'depth metre markup removed');
+assert(!index.includes('id="depth"'), 'depth readout removed');
+assert(index.includes("CustomEvent('depth'"), 'depth event still dispatched');
+assert(index.includes('window.fishDepth'), 'fishDepth still published');
+
 console.log('FISH HWB alive-layer checks passed.');
