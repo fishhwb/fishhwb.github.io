@@ -1,0 +1,282 @@
+/* FISH HWB — alive layer.
+   Loaded after style.css / site-v2.css / site-v3.css. The site is already a
+   dive from the sunny surface to the abyss; this layer makes the water move:
+   caustic light near the surface, a depth-reactive vignette, sonar pings on
+   the zone banners, spotlight/tilt cards, scroll reveal, a dive-progress
+   bar in the header, and bubbles where you click. (No depth metre: the
+   dive is felt through the gradient, not read off a gauge.)
+
+   Everything animates transform/opacity/background-position only. Motion
+   stops for reduced-motion, hidden tabs and low-power devices (.alive-lite),
+   and pointer effects are fine-pointer only. */
+
+:root{
+  --alive-cyan:#69e7ff;
+  --alive-pink:#ff2b91;
+  --alive-yellow:#ffcf3f;
+  --alive-mint:#7ff0ba;
+  --alive-ease:cubic-bezier(.22,1,.36,1);
+  --alive-spring:cubic-bezier(.18,1.3,.36,1);
+  --dive:0; /* 0 at the surface, 1 on the sea floor — set from the depth event */
+}
+
+/* ---- water itself ------------------------------------------------------- */
+/* Fixed vignette that deepens as you dive. */
+body::after{
+  content:"";position:fixed;inset:0;z-index:30;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(1,6,16,.55) 100%),
+    linear-gradient(180deg,rgba(105,231,255,.10),transparent 22%,transparent 78%,rgba(1,6,16,.35));
+  opacity:calc(.25 + var(--dive) * .75);
+  transition:opacity .8s ease;
+}
+/* ---- one seamless dive: paper → shallows → blue → black ------------------
+   Every band starts exactly where the previous one ended, so there is no
+   visible seam anywhere on the way down. The old chain mostly did this but
+   jumped at Projects (zone-2 ended #0c2c4c, projects started #0b3151) and
+   again at Dev log (projects ended #061426, devlog restarted lighter at
+   #08203a). Mid-stops keep the long bands from banding, and the soft radial
+   glows sit mid-section so they never create an edge at a join. */
+html{background:#02060e}
+body{background:#f3efe6}
+.surface{background:linear-gradient(180deg,#f3efe6 0%,#eaf1e7 55%,#dff0ea 100%)}
+#stream{background:
+  radial-gradient(90% 60% at 50% 38%,rgba(255,255,255,.28),transparent 70%),
+  linear-gradient(180deg,#dff0ea 0%,#c4e6e0 55%,#b9dfdc 100%)}
+.zone-1{background:linear-gradient(180deg,#b9dfdc 0%,#7fb8c2 38%,#4b93a8 72%,#2b7c95 100%)}
+#videos{background:
+  radial-gradient(90% 55% at 50% 40%,rgba(105,231,255,.14),transparent 70%),
+  linear-gradient(180deg,#2b7c95 0%,#256e88 55%,#1d5f7c 100%)}
+#music{background:
+  radial-gradient(90% 55% at 50% 42%,rgba(255,43,145,.10),transparent 70%),
+  linear-gradient(180deg,#1d5f7c 0%,#1a5474 55%,#14476a 100%)}
+.zone-2{background:linear-gradient(180deg,#14476a 0%,#113d5e 45%,#0d3557 78%,#0b3151 100%)}
+#projects{background:
+  radial-gradient(90% 50% at 50% 30%,rgba(105,231,255,.10),transparent 70%),
+  linear-gradient(180deg,#0b3151 0%,#092a46 42%,#082641 72%,#071b31 100%)}
+#devlog{background:
+  radial-gradient(90% 55% at 50% 42%,rgba(127,240,186,.07),transparent 70%),
+  linear-gradient(180deg,#071b31 0%,#06182b 55%,#051423 100%)}
+.abyss{background:linear-gradient(180deg,#051423 0%,#04101f 45%,#040d1c 100%)}
+#discord{background:
+  radial-gradient(90% 55% at 50% 42%,rgba(105,231,255,.08),transparent 70%),
+  linear-gradient(180deg,#040d1c 0%,#030a16 60%,#02060e 100%)}
+#guestbook{background:linear-gradient(180deg,#02060e,#02060e)}
+.floor{background:#02060e;border-top:0}
+
+/* Caustic light shafts in the sunlit bands. */
+.surface,.zone-1,#stream{position:relative;overflow:hidden}
+.surface::before,#stream::before{
+  content:"";position:absolute;inset:-20% -10%;z-index:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(102deg,transparent 0 46px,rgba(255,255,255,.20) 58px,transparent 86px),
+    repeating-linear-gradient(78deg,transparent 0 70px,rgba(105,231,255,.16) 88px,transparent 130px);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 72%);
+          mask-image:linear-gradient(180deg,#000,transparent 72%);
+  animation:alive-caustics 11s ease-in-out infinite alternate;
+}
+#stream::before{opacity:.55}
+@keyframes alive-caustics{
+  from{transform:translate3d(-2.5%,-1%,0) skewX(-2deg)}
+  to{transform:translate3d(2.5%,1.5%,0) skewX(2deg)}
+}
+.surface>.wrap,#stream>.wrap{position:relative;z-index:1}
+
+/* Marine snow actually falls now (transform on an oversized pseudo). */
+.snow::before{
+  inset:-220px 0 0;
+  animation:alive-snowfall 26s linear infinite;
+  will-change:transform;
+}
+@keyframes alive-snowfall{to{transform:translate3d(-38px,220px,0)}}
+
+/* ---- header: dive progress + living nav -------------------------------- */
+.site-head{box-shadow:0 10px 34px rgba(2,10,24,.16)}
+.alive-divebar{
+  position:absolute;left:0;bottom:-2px;height:3px;width:100%;z-index:2;
+  transform-origin:0 50%;transform:scaleX(var(--dive));
+  background:linear-gradient(90deg,var(--alive-yellow),var(--alive-cyan),var(--alive-pink));
+  box-shadow:0 0 12px rgba(105,231,255,.75);
+  pointer-events:none;
+}
+.brand img{transition:transform .35s var(--alive-spring);filter:drop-shadow(2px 3px 0 rgba(22,20,19,.25))}
+.brand:hover img{transform:rotate(-9deg) scale(1.12)}
+.links a{position:relative;transition:background .18s,color .18s,transform .18s var(--alive-spring)}
+.links a:hover{transform:translateY(-1px)}
+.links a.alive-current{background:var(--pink);color:#fff;box-shadow:3px 3px 0 rgba(22,20,19,.85)}
+.site-head.deep .links a.alive-current{box-shadow:3px 3px 0 rgba(105,231,255,.7)}
+.sound{transition:transform .18s var(--alive-spring),background .18s,color .18s}
+.sound:hover{transform:translateY(-1px) rotate(-2deg)}
+
+/* ---- hero --------------------------------------------------------------- */
+.intro h1{text-shadow:4px 4px 0 rgba(18,179,214,.18)}
+.wave{filter:drop-shadow(0 6px 14px rgba(26,111,224,.35))}
+.facts div{transition:background .2s,transform .2s var(--alive-ease)}
+.facts div:hover{background:rgba(255,255,255,.55);transform:translateX(4px)}
+.sticker{isolation:isolate}
+.sticker::before,.sticker::after{
+  content:"";position:absolute;inset:6% 2%;z-index:-1;border-radius:50%;
+  border:2px dashed rgba(18,179,214,.55);
+  animation:alive-orbit 26s linear infinite;
+}
+.sticker::after{inset:15% 10%;border-color:rgba(255,43,145,.45);animation-duration:17s;animation-direction:reverse}
+@keyframes alive-orbit{to{transform:rotate(360deg)}}
+.sticker img{
+  animation:alive-mascot-float 5.5s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes alive-mascot-float{
+  0%,100%{transform:rotate(-7deg) translateY(0)}
+  50%{transform:rotate(-4.5deg) translateY(-14px)}
+}
+.sticker:hover img{animation-duration:1.8s}
+.sticker figcaption{
+  display:inline-block;margin:14px auto 0;padding:5px 12px;
+  border:1.5px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--cyan);
+  transform:rotate(-1.5deg);
+}
+
+/* ---- cards: spotlight, tilt, lift -------------------------------------- */
+.discipline,.project-v2,.world-card-v2,.gallery-item,.artist,.patreon,.posts li{
+  background-image:radial-gradient(460px circle at var(--mx,50%) var(--my,-25%),
+    rgba(105,231,255,.20),rgba(255,43,145,.07) 44%,transparent 68%);
+}
+.discipline{
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate(var(--tx,0),var(--ty,0));
+}
+.discipline:hover{--tx:-3px;--ty:-3px}
+.discipline::after{
+  content:"";position:absolute;inset:auto -30% -55% auto;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,207,63,.5),transparent 68%);
+  opacity:0;transform:scale(.7);transition:opacity .3s,transform .45s var(--alive-ease);
+  pointer-events:none;
+}
+.discipline:hover::after{opacity:1;transform:scale(1)}
+.project-v2,.world-card-v2,.gallery-item{
+  transition:transform .3s var(--alive-ease),box-shadow .3s ease,border-color .3s ease;
+}
+.project-v2:hover,.gallery-item:hover{
+  transform:translateY(-5px);
+  box-shadow:12px 14px 0 rgba(18,179,214,.32),0 24px 54px rgba(0,0,0,.4)!important;
+  border-color:var(--alive-cyan)!important;
+}
+.world-card-v2:hover{
+  transform:translateY(-5px);
+  box-shadow:0 26px 54px rgba(0,0,0,.45),0 0 34px rgba(105,231,255,.22);
+}
+.project-v2-media img,.gallery-item .preview img{transition:transform .5s var(--alive-ease),filter .5s ease}
+.project-v2:hover .project-v2-media img,.gallery-item:hover .preview img{
+  transform:scale(1.06);filter:saturate(1.15) contrast(1.05);
+}
+.artist{transition:transform .3s var(--alive-ease),box-shadow .3s ease,border-color .3s ease}
+.artist:hover{transform:translateY(-4px);border-color:rgba(105,231,255,.65);box-shadow:0 22px 48px rgba(0,0,0,.35)}
+
+/* ---- media frames: glass sweep ------------------------------------------ */
+.frame{position:relative;transition:box-shadow .3s ease,transform .3s var(--alive-ease)}
+.frame::after{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.16) 48%,transparent 64%);
+  transform:translateX(-120%);transition:transform .8s var(--alive-ease);
+}
+.frame:hover::after{transform:translateX(120%)}
+.deep .frame:hover{box-shadow:12px 12px 0 rgba(0,0,0,.3),0 0 38px rgba(105,231,255,.20)}
+
+/* ---- section headings + zone sonar -------------------------------------- */
+.sec-head .num{text-shadow:0 0 14px rgba(255,43,145,.65)}
+.sec-head h2{transition:letter-spacing .45s var(--alive-ease),text-shadow .45s ease}
+section:hover .sec-head h2{letter-spacing:.005em}
+.deep .sec-head h2{text-shadow:0 0 34px rgba(105,231,255,.28)}
+.zone{position:relative;overflow:hidden}
+.zone span{position:relative;z-index:1;background:rgba(255,255,255,.06);backdrop-filter:blur(3px)}
+.zone::before,.zone::after{
+  content:"";position:absolute;left:50%;top:50%;width:180px;height:180px;border-radius:50%;
+  border:2px solid rgba(105,231,255,.5);transform:translate(-50%,-50%) scale(.35);
+  animation:alive-sonar 4.6s ease-out infinite;pointer-events:none;
+}
+.zone::after{animation-delay:2.3s;border-color:rgba(255,43,145,.45)}
+@keyframes alive-sonar{
+  0%{transform:translate(-50%,-50%) scale(.35);opacity:.85}
+  100%{transform:translate(-50%,-50%) scale(3.4);opacity:0}
+}
+
+/* ---- buttons / filters --------------------------------------------------- */
+.button,.project-filter button,.posts-more{
+  position:relative;overflow:hidden;
+  transition:transform .16s var(--alive-spring),box-shadow .16s ease,background .2s,color .2s;
+}
+.button::after,.project-filter button::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  transform:translateX(-130%);transition:transform .55s var(--alive-ease);
+}
+.button:hover::after,.project-filter button:hover::after{transform:translateX(130%)}
+.project-filter button:hover{transform:translateY(-2px)}
+.project-filter button:active{transform:translateY(0) scale(.96)}
+
+/* ---- buddy halo ------------------------------------------------------------ */
+.buddy-head{position:relative}
+.buddy-head::before{
+  content:"";position:absolute;inset:-7%;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(105,231,255,.34),rgba(255,43,145,.14) 55%,transparent 72%);
+  animation:alive-halo 3.6s ease-in-out infinite;
+}
+@keyframes alive-halo{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.08);opacity:1}}
+
+/* ---- scroll reveal --------------------------------------------------------- */
+html.alive-js .alive-reveal{opacity:0;transform:translateY(30px)}
+html.alive-js .alive-reveal.is-visible{
+  opacity:1;transform:none;
+  transition:opacity .75s var(--alive-ease),transform .75s var(--alive-ease);
+  transition-delay:var(--reveal-delay,0ms);
+}
+/* Tilt cards keep their pointer transform once revealed. */
+html.alive-js .discipline.alive-reveal.is-visible{
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate(var(--tx,0),var(--ty,0));
+}
+
+/* ---- click bubbles + ripple (spawned by fish-alive.js) --------------------- */
+.alive-bubble{
+  position:fixed;z-index:60;pointer-events:none;border-radius:50%;
+  border:1.5px solid rgba(190,240,255,.85);
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9),rgba(150,225,255,.18) 46%,rgba(80,180,255,.08));
+  box-shadow:inset -2px -3px 6px rgba(105,231,255,.35),0 0 10px rgba(105,231,255,.35);
+  animation:alive-bubble-rise var(--rise,1.6s) ease-out forwards;
+}
+@keyframes alive-bubble-rise{
+  0%{transform:translate(-50%,-50%) scale(.5);opacity:0}
+  14%{opacity:1}
+  100%{transform:translate(calc(-50% + var(--sway,18px)),calc(-50% - var(--climb,150px))) scale(1.15);opacity:0}
+}
+.alive-ripple{
+  position:fixed;z-index:59;pointer-events:none;width:14px;height:14px;border-radius:50%;
+  border:2px solid rgba(105,231,255,.8);
+  animation:alive-ripple-out .75s ease-out forwards;
+}
+@keyframes alive-ripple-out{
+  from{transform:translate(-50%,-50%) scale(.4);opacity:.95}
+  to{transform:translate(-50%,-50%) scale(5.2);opacity:0}
+}
+
+/* ---- guards ------------------------------------------------------------------ */
+body.alive-hidden .surface::before,body.alive-hidden #stream::before,
+body.alive-hidden .snow::before,body.alive-hidden .zone::before,
+body.alive-hidden .zone::after,body.alive-hidden .sticker::before,
+body.alive-hidden .sticker::after,body.alive-hidden .sticker img,
+body.alive-hidden .buddy-head::before{
+  animation-play-state:paused!important;
+}
+body.alive-lite .surface::before,body.alive-lite #stream::before,
+body.alive-lite .zone::before,body.alive-lite .zone::after{display:none}
+body.alive-lite .snow::before{animation:none}
+
+@media (prefers-reduced-motion:reduce){
+  .surface::before,#stream::before,.snow::before,.zone::before,.zone::after,
+  .sticker::before,.sticker::after,.sticker img,.buddy-head::before{
+    animation:none!important;
+  }
+  html.alive-js .alive-reveal{opacity:1;transform:none}
+  .discipline,.project-v2:hover,.world-card-v2:hover,.gallery-item:hover,
+  .artist:hover,.facts div:hover,.links a:hover{transform:none}
+  .frame::after,.button::after,.project-filter button::after{display:none}
+  .alive-bubble,.alive-ripple{display:none}
+}
