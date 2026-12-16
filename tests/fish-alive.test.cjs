@@ -28,17 +28,23 @@ assert(!js.includes('createElement("canvas")') && !js.includes('getContext'),
 // The dive gradient is one seamless chain: each band starts where the
 // previous band ended, paper → shallows → blue → black.
 const chain = [
-  ['.surface', '#f3efe6', '#dff0ea'],
-  ['#stream', '#dff0ea', '#b9dfdc'],
-  ['.zone-1', '#b9dfdc', '#2b7c95'],
-  ['#videos', '#2b7c95', '#1d5f7c'],
-  ['#music', '#1d5f7c', '#14476a'],
-  ['.zone-2', '#14476a', '#0b3151'],
-  ['#projects', '#0b3151', '#071b31'],
-  ['#devlog', '#071b31', '#051423'],
-  ['.abyss', '#051423', '#040d1c'],
-  ['#discord', '#040d1c', '#02060e'],
+  ['.surface', '#f6f1e7', '#d8efe9'],
+  ['#stream', '#d8efe9', '#a8d6d8'],
+  ['.zone-1', '#a8d6d8', '#357f97'],
+  ['#videos', '#357f97', '#1c5873'],
+  ['#music', '#1c5873', '#123c5b'],
+  ['.zone-2', '#123c5b', '#0b2c4b'],
+  ['#projects', '#0b2c4b', '#061c30'],
+  ['#updates,#devlog', '#061c30', '#03101d'],
+  ['.abyss', '#03101d', '#020811'],
 ];
+assert(css.includes('in oklch'), 'gradient interpolates in oklch for smooth colour transitions');
+assert(!css.includes('glass sweep') && !css.includes('.frame:hover::after'),
+  'no hover gloss sweep');
+assert(index.includes('id="updates"') && index.includes('Updates &amp; support'),
+  'dev log and discord merged into Updates & support');
+assert(index.includes('id="devlog"') && index.includes('id="discord"'),
+  'old devlog/discord anchors still work');
 for (const [selector, from, to] of chain) {
   const block = css.slice(css.indexOf(selector + '{'), css.indexOf('}', css.indexOf(selector + '{')));
   assert(block.includes(from) && block.includes(to),

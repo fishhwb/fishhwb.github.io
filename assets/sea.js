@@ -15,8 +15,10 @@
   defs.style.position = 'absolute';
   defs.innerHTML =
     '<defs>' +
-    '<radialGradient id="sea-jelly" cx=".45" cy=".3" r=".75"><stop offset="0" stop-color="#ffd6ef" stop-opacity=".85"/><stop offset=".5" stop-color="#ff7ac4" stop-opacity=".55"/><stop offset="1" stop-color="#a24bff" stop-opacity=".35"/></radialGradient>' +
-    '<linearGradient id="sea-lantern" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23405f"/><stop offset=".55" stop-color="#132741"/><stop offset="1" stop-color="#0a1626"/></linearGradient>' +
+     '<radialGradient id="sea-jelly" cx=".42" cy=".24" r=".85"><stop offset="0" stop-color="#fff0f8" stop-opacity=".95"/><stop offset=".32" stop-color="#ffb9e2" stop-opacity=".8"/><stop offset=".62" stop-color="#ff6fc0" stop-opacity=".58"/><stop offset=".86" stop-color="#b45cff" stop-opacity=".42"/><stop offset="1" stop-color="#6d3df0" stop-opacity=".3"/></radialGradient>' +
+    '<radialGradient id="sea-jelly-core" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#fff7ad" stop-opacity=".9"/><stop offset=".55" stop-color="#ff9ad5" stop-opacity=".55"/><stop offset="1" stop-color="#ff5fb4" stop-opacity="0"/></radialGradient>' +
+     '<linearGradient id="sea-lantern" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6b96"/><stop offset=".34" stop-color="#234a6e"/><stop offset=".68" stop-color="#142f4c"/><stop offset="1" stop-color="#081627"/></linearGradient>' +
+    '<linearGradient id="sea-belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff" stop-opacity="0"/><stop offset="1" stop-color="#9fd8ff" stop-opacity=".34"/></linearGradient>' +
     '<linearGradient id="sea-sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fd8ff" stop-opacity="0"/><stop offset=".5" stop-color="#bfe8ff" stop-opacity=".45"/><stop offset="1" stop-color="#9fd8ff" stop-opacity="0"/></linearGradient>' +
     '</defs>';
   document.body.appendChild(defs);
@@ -33,7 +35,10 @@
     '</g>' +
     '<g class="bell">' +
     '<path d="M8 54C8 20 28 6 50 6s42 14 42 48c-6 4-12 0-18 4-6 3-12-2-18 2-6-4-12 1-18-2-6-4-12 0-18-4-6 4-10 0-12 0z" fill="url(#sea-jelly)" stroke="#ffb3dd" stroke-width="2" stroke-linejoin="round"/>' +
-    '<path d="M34 34c0-8 6-12 10-8s0 12-4 14-6 0-6-6zM56 26c4-6 12-4 12 2s-6 10-10 8-4-6-2-10z" fill="#ff5fb4" opacity=".5"/>' +
+    '<ellipse cx="50" cy="36" rx="25" ry="21" fill="url(#sea-jelly-core)"/>' +
+    '<path d="M34 34c0-8 6-12 10-8s0 12-4 14-6 0-6-6zM56 26c4-6 12-4 12 2s-6 10-10 8-4-6-2-10z" fill="#ff5fb4" opacity=".55"/>' +
+    '<path d="M14 50c10 7 22 3 36 3s26 4 36-3" fill="none" stroke="#ffe3f4" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>' +
+    '<path d="M28 16c-7 8-10 18-9 30M72 16c7 8 10 18 9 30M50 10c-3 12-3 26 0 42" fill="none" stroke="#ffd6ef" stroke-width="1.3" opacity=".45"/>' +
     '<path d="M22 30c4-12 14-18 24-18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>' +
     '<circle cx="66" cy="18" r="2" fill="#fff" opacity=".6"/><circle cx="74" cy="28" r="1.4" fill="#fff" opacity=".5"/><circle cx="28" cy="44" r="1.6" fill="#fff" opacity=".45"/>' +
     '</g></svg>';
@@ -43,13 +48,16 @@
     '<path d="M50 13l8-10c2 4 8 7 14 8z" fill="#132741" stroke="#5f7d9c" stroke-width="1.5" stroke-linejoin="round"/>' +
     '<path d="M22 25C30 10 70 6 94 14c10 4 14 8 14 12-2 6-10 10-20 12-24 6-56 2-66-13z" fill="url(#sea-lantern)" stroke="#5f7d9c" stroke-width="1.5" stroke-linejoin="round"/>' +
     '<path d="M30 20c16-8 44-10 62-4" fill="none" stroke="url(#sea-sheen)" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M24 27c18 10 58 12 82 1-8 8-24 13-42 12S30 35 24 27z" fill="url(#sea-belly)"/>' +
+    '<g fill="none" stroke="#8fb0cc" stroke-width="1" opacity=".38"><path d="M42 16c4 6 4 13 0 20M54 14c4 7 4 15 0 23M66 14c4 7 4 15 0 23M78 16c3 6 3 12 0 18"/></g>' +
+    '<path d="M86 15c5 6 5 14 0 21" fill="none" stroke="#bfe8ff" stroke-width="1.6" opacity=".65"/>' +
     '<path class="fin" d="M74 28c-4 6-10 8-14 6 3-4 8-7 14-6z" fill="#1d3550" stroke="#5f7d9c" stroke-width="1.2"/>' +
     '<g class="lights" fill="#7ff6ff"><circle cx="36" cy="32" r="1.8"/><circle cx="44" cy="34" r="1.8"/><circle cx="52" cy="35" r="1.8"/><circle cx="60" cy="35.5" r="1.8"/><circle cx="68" cy="35" r="1.8"/><circle cx="76" cy="34" r="1.8"/><circle cx="84" cy="32.5" r="1.8"/><circle cx="46" cy="27" r="1.2" opacity=".7"/><circle cx="58" cy="27.5" r="1.2" opacity=".7"/><circle cx="70" cy="27" r="1.2" opacity=".7"/></g>' +
     '<circle cx="95" cy="21" r="6.5" fill="#0a1320" stroke="#8fb0cc" stroke-width="1.5"/><circle cx="96" cy="21" r="3.6" fill="#1b3a57"/><circle cx="97.5" cy="19.5" r="1.4" fill="#bff8ff"/>' +
     '<path d="M104 28c-2 1-4 1-6 0" fill="none" stroke="#8fb0cc" stroke-width="1.2" stroke-linecap="round"/>' +
     '</svg>';
 
-  var sizes = { jelly: [62, 36], lantern: [40, 22] };
+  var sizes = { jelly: [74, 42], lantern: [50, 26] };
   var who = {
     videos: [JELLY, JELLY],
     music: [JELLY, JELLY, JELLY],
