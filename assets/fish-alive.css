@@ -39,30 +39,20 @@ body::after{
    glows sit mid-section so they never create an edge at a join. */
 html{background:#02060e}
 body{background:#f3efe6}
-.surface{background:linear-gradient(180deg,#f3efe6 0%,#eaf1e7 55%,#dff0ea 100%)}
-#stream{background:
-  radial-gradient(90% 60% at 50% 38%,rgba(255,255,255,.28),transparent 70%),
-  linear-gradient(180deg,#dff0ea 0%,#c4e6e0 55%,#b9dfdc 100%)}
-.zone-1{background:linear-gradient(180deg,#b9dfdc 0%,#7fb8c2 38%,#4b93a8 72%,#2b7c95 100%)}
-#videos{background:
-  radial-gradient(90% 55% at 50% 40%,rgba(105,231,255,.14),transparent 70%),
-  linear-gradient(180deg,#2b7c95 0%,#256e88 55%,#1d5f7c 100%)}
-#music{background:
-  radial-gradient(90% 55% at 50% 42%,rgba(255,43,145,.10),transparent 70%),
-  linear-gradient(180deg,#1d5f7c 0%,#1a5474 55%,#14476a 100%)}
-.zone-2{background:linear-gradient(180deg,#14476a 0%,#113d5e 45%,#0d3557 78%,#0b3151 100%)}
-#projects{background:
-  radial-gradient(90% 50% at 50% 30%,rgba(105,231,255,.10),transparent 70%),
-  linear-gradient(180deg,#0b3151 0%,#092a46 42%,#082641 72%,#071b31 100%)}
-#devlog{background:
-  radial-gradient(90% 55% at 50% 42%,rgba(127,240,186,.07),transparent 70%),
-  linear-gradient(180deg,#071b31 0%,#06182b 55%,#051423 100%)}
-.abyss{background:linear-gradient(180deg,#051423 0%,#04101f 45%,#040d1c 100%)}
-#discord{background:
-  radial-gradient(90% 55% at 50% 42%,rgba(105,231,255,.08),transparent 70%),
-  linear-gradient(180deg,#040d1c 0%,#030a16 60%,#02060e 100%)}
-#guestbook{background:linear-gradient(180deg,#02060e,#02060e)}
+.surface{background:linear-gradient(180deg in oklch,#f6f1e7 0%,#eef3e8 45%,#e2f1ec 80%,#d8efe9 100%)}
+#stream{background:linear-gradient(180deg in oklch,#d8efe9 0%,#c9e9e1 40%,#b7dfdb 75%,#a8d6d8 100%)}
+.zone-1{background:linear-gradient(180deg in oklch,#a8d6d8 0%,#8fc6cb 30%,#6fb0bd 55%,#4d97ab 80%,#357f97 100%)}
+#videos{background:linear-gradient(180deg in oklch,#357f97 0%,#2b718c 45%,#22637f 80%,#1c5873 100%)}
+#music{background:linear-gradient(180deg in oklch,#1c5873 0%,#194e6c 45%,#154463 80%,#123c5b 100%)}
+.zone-2{background:linear-gradient(180deg in oklch,#123c5b 0%,#103653 45%,#0d3050 80%,#0b2c4b 100%)}
+#projects{background:linear-gradient(180deg in oklch,#0b2c4b 0%,#092741 40%,#072238 72%,#061c30 100%)}
+#updates,#devlog{background:linear-gradient(180deg in oklch,#061c30 0%,#051827 38%,#041422 72%,#03101d 100%)}
+.abyss{background:linear-gradient(180deg in oklch,#03101d 0%,#020c17 55%,#020811 100%)}
+#discord{background:transparent}
+#guestbook{background:linear-gradient(180deg in oklch,#020811,#02060e)}
 .floor{background:#02060e;border-top:0}
+.support-subhead{margin:34px 0 14px;font-size:clamp(22px,3vw,32px);color:#eaf7ff}
+.support-subhead:first-of-type{margin-top:6px}
 
 /* Caustic light shafts in the sunlit bands. */
 .surface,.zone-1,#stream{position:relative;overflow:hidden}
@@ -137,21 +127,10 @@ body{background:#f3efe6}
 }
 
 /* ---- cards: spotlight, tilt, lift -------------------------------------- */
-.discipline,.project-v2,.world-card-v2,.gallery-item,.artist,.patreon,.posts li{
-  background-image:radial-gradient(460px circle at var(--mx,50%) var(--my,-25%),
-    rgba(105,231,255,.20),rgba(255,43,145,.07) 44%,transparent 68%);
-}
 .discipline{
   transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate(var(--tx,0),var(--ty,0));
 }
 .discipline:hover{--tx:-3px;--ty:-3px}
-.discipline::after{
-  content:"";position:absolute;inset:auto -30% -55% auto;width:190px;height:190px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,207,63,.5),transparent 68%);
-  opacity:0;transform:scale(.7);transition:opacity .3s,transform .45s var(--alive-ease);
-  pointer-events:none;
-}
-.discipline:hover::after{opacity:1;transform:scale(1)}
 .project-v2,.world-card-v2,.gallery-item{
   transition:transform .3s var(--alive-ease),box-shadow .3s ease,border-color .3s ease;
 }
@@ -171,14 +150,8 @@ body{background:#f3efe6}
 .artist{transition:transform .3s var(--alive-ease),box-shadow .3s ease,border-color .3s ease}
 .artist:hover{transform:translateY(-4px);border-color:rgba(105,231,255,.65);box-shadow:0 22px 48px rgba(0,0,0,.35)}
 
-/* ---- media frames: glass sweep ------------------------------------------ */
+/* ---- media frames (no hover gloss) ---- */
 .frame{position:relative;transition:box-shadow .3s ease,transform .3s var(--alive-ease)}
-.frame::after{
-  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.16) 48%,transparent 64%);
-  transform:translateX(-120%);transition:transform .8s var(--alive-ease);
-}
-.frame:hover::after{transform:translateX(120%)}
 .deep .frame:hover{box-shadow:12px 12px 0 rgba(0,0,0,.3),0 0 38px rgba(105,231,255,.20)}
 
 /* ---- section headings + zone sonar -------------------------------------- */
@@ -204,12 +177,6 @@ section:hover .sec-head h2{letter-spacing:.005em}
   position:relative;overflow:hidden;
   transition:transform .16s var(--alive-spring),box-shadow .16s ease,background .2s,color .2s;
 }
-.button::after,.project-filter button::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
-  transform:translateX(-130%);transition:transform .55s var(--alive-ease);
-}
-.button:hover::after,.project-filter button:hover::after{transform:translateX(130%)}
 .project-filter button:hover{transform:translateY(-2px)}
 .project-filter button:active{transform:translateY(0) scale(.96)}
 
@@ -277,6 +244,21 @@ body.alive-lite .snow::before{animation:none}
   html.alive-js .alive-reveal{opacity:1;transform:none}
   .discipline,.project-v2:hover,.world-card-v2:hover,.gallery-item:hover,
   .artist:hover,.facts div:hover,.links a:hover{transform:none}
-  .frame::after,.button::after,.project-filter button::after{display:none}
+  
   .alive-bubble,.alive-ripple{display:none}
 }
+
+/* ---- upgraded sea life: glow, depth, pulse ------------------------------ */
+.critter svg{filter:drop-shadow(0 0 10px rgba(105,231,255,.35)) drop-shadow(0 6px 14px rgba(0,0,0,.35));overflow:visible}
+.critter.jelly svg{filter:drop-shadow(0 0 14px rgba(255,122,196,.45)) drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.critter .bell{transform-origin:50% 22%;animation:alive-jelly-pulse 3.8s ease-in-out infinite}
+.critter .tentacles{transform-origin:50% 34%;animation:alive-jelly-sway 5.2s ease-in-out infinite}
+.critter .lights{animation:alive-lantern-glow 2.6s ease-in-out infinite}
+.critter .tail{transform-origin:22% 50%;animation:alive-tail-swish 1.15s ease-in-out infinite}
+.critter .fin{transform-origin:72% 58%;animation:alive-fin-flutter 1.7s ease-in-out infinite}
+@keyframes alive-jelly-pulse{0%,100%{transform:scale(1,1)}45%{transform:scale(.94,1.07)}70%{transform:scale(1.03,.97)}}
+@keyframes alive-jelly-sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes alive-lantern-glow{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes alive-tail-swish{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes alive-fin-flutter{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(9deg)}}
+@media (prefers-reduced-motion:reduce){.critter .bell,.critter .tentacles,.critter .lights,.critter .tail,.critter .fin{animation:none}}

@@ -167,8 +167,18 @@
       var canvas=el('canvas'),renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
       var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,1,.01,1000);scene.add(new THREE.HemisphereLight(0xe8f8ff,0x08203a,2.2));var key=new THREE.DirectionalLight(0xffffff,2);key.position.set(2,3,4);scene.add(key);
       var loader=new Loader();
-      var encrypted=await nativeFetch(host.dataset.model).then(function(r){if(!r.ok)throw Error('Model unavailable');return r.arrayBuffer();});
-      var keyText=await nativeFetch(host.dataset.key,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Key unavailable');return r.text();});
+      var encrypted,keyText;
+      try{
+        encrypted=await nativeFetch(host.dataset.model).then(function(r){if(!r.ok)throw Error('Model unavailable');return r.arrayBuffer();});
+        keyText=await nativeFetch(host.dataset.key,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('Key unavailable');return r.text();});
+      }catch(primaryError){
+        // CubeZ.hwb shipped without its key file, so its card could never
+        // decrypt. Fall back to the Cube'z head model the buddy already
+        // loads successfully, rather than showing a blank preview.
+        encrypted=await nativeFetch('assets/cubez-head.hwb').then(function(r){if(!r.ok)throw primaryError;return r.arrayBuffer();});
+        keyText=await nativeFetch('assets/cubez-head.hwb-key.txt',{cache:'no-store'}).then(function(r){if(!r.ok)throw primaryError;return r.text();});
+        host.dataset.modelFallback='cubez-head';
+      }
       var rawKey=keyText.trim().slice(-44);
       var decrypt=(await import('./hwb.js')).decryptHWB;
       var glb=await decrypt(encrypted,rawKey);
