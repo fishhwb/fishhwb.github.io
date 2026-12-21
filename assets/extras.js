@@ -164,7 +164,7 @@
   document.head.appendChild(style);
 
   /* ---------- dev log + Patreon ---------- */
-  var log=document.getElementById('devlog');
+  var log=document.querySelector('#updates .devlog');
   if(log) fetch('assets/devlog.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(data){
     if(/^https:\/\/(www\.)?patreon\.com\//.test(data.patreon||'')){
       var pl=log.querySelector('.patreon-link'); if(pl){pl.href=data.patreon;pl.hidden=false;}

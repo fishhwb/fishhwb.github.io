@@ -89,8 +89,8 @@ body:before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;bac
 .dev-ticker.surface-mode{background:rgba(243,239,230,.88);border-color:rgba(22,20,19,.16);color:#4a4540}.dev-ticker.surface-mode span{color:#161413}.dev-ticker.surface-mode b{color:#087b69}
 
 /* devlog */
-#devlog .patreon,.posts li{border-color:rgba(193,230,247,.3)!important}
-#devlog .patreon:before{content:"devlog.feed";display:block;margin-bottom:16px;font:500 .7rem/1 var(--mono);color:var(--cyan)}
+#updates .patreon,.posts li{border-color:rgba(193,230,247,.3)!important}
+#updates .patreon:before{content:"devlog.feed";display:block;margin-bottom:16px;font:500 .7rem/1 var(--mono);color:var(--cyan)}
 
 @media(max-width:900px){
   .disciplines{grid-template-columns:1fr 1fr}
