@@ -7,7 +7,7 @@
   "products": [
     {
       "name": "Companion System",
-      "summary": "Drag-and-Drop Custom Follower Companion (Quest & PC Friendly) Give your avatar a personal pet or tiny companion that follows you everywhere!",
+      "summary": "Give your avatar a personal pet or tiny companion that follows you everywhere!",
       "date": "2026-11-26T13:45:18.000Z",
       "match": "draganddropcustomfollowercompanionquestpcfriendlygiveyourava",
       "shops": {
@@ -16,12 +16,18 @@
           "url": "https://fishhwb.booth.pm/items/9229640",
           "price": "¥2,000",
           "image": "https://booth.pximg.net/c/300x300_a2_g5/022a53cc-d25b-449e-b550-a9dcd7d1c89d/i/9229640/0234be30-d25b-477f-a93c-b295e17524fe_base_resized.jpg"
+        },
+        "jinxxy": {
+          "id": "jinxxy:YDUAM",
+          "url": "https://jinxxy.com/OurFishOverlord/YDUAM",
+          "price": "$13",
+          "image": "https://jinxxy-c.jinxxy-cdn.com/cdn-cgi/image/width=512,format=auto,onerror=redirect/e8687569-c81c-506c-9559-f5a6992923a0/4038954287777187475/1046060016190565376.webp"
         }
       }
     },
     {
       "name": "Meowmere",
-      "summary": "🐱 Meowmere | VRChat Sword 🌈 Ever wanted a magical sword that shoots cats and rainbows everywhere?",
+      "summary": "Ever wanted a magical sword that shoots cats and rainbows everywhere?",
       "date": "2026-11-16T00:53:55.000Z",
       "match": "meowmerevrchatswordeverwantedamagicalswordthatshootscatsandr",
       "shops": {
@@ -35,7 +41,7 @@
     },
     {
       "name": "Visor",
-      "summary": "X-Ray & Night Vision Visor | VRChat Avatar Accessory Enhance your VRChat experience with this X-Ray & Night Vision Visor, a simple drag-and-drop…",
+      "summary": "Enhance your VRChat experience with this X-Ray & Night Vision Visor, a simple drag-and-drop avatar accessory featuring two vision modes!",
       "date": "2026-11-15T21:34:59.000Z",
       "match": "xraynightvisionvisorvrchatavataraccessoryenhanceyourvrchatex",
       "shops": {
@@ -44,12 +50,18 @@
           "url": "https://fishhwb.booth.pm/items/9158146",
           "price": "¥1,100",
           "image": "https://booth.pximg.net/c/300x300_a2_g5/022a53cc-d25b-449e-b550-a9dcd7d1c89d/i/9158146/262413d6-4448-486d-890e-08d9f099bf24_base_resized.jpg"
+        },
+        "jinxxy": {
+          "id": "jinxxy:iziP3",
+          "url": "https://jinxxy.com/OurFishOverlord/iziP3",
+          "price": "$8",
+          "image": "https://jinxxy-c.jinxxy-cdn.com/cdn-cgi/image/width=512,format=auto,onerror=redirect/e8687569-c81c-506c-9559-f5a6992923a0/4031238753312835583/1042202674248691712.png"
         }
       }
     },
     {
       "name": "Optimize Your Project",
-      "summary": "FISHHWB VR Optimizer v0.8.8 | Free Unity & VRChat Optimisation Tool English Optimise Your Unity Project with FISHHWB VR Optimizer FISHHWB VR…",
+      "summary": "FISHHWB VR Optimizer is a free Unity Editor optimisation and diagnostic tool designed for VRChat avatar creators, world builders, and Unity game…",
       "date": "2026-09-29T00:17:03.000Z",
       "match": "fishhwbvroptimizerv088freeunityvrchatoptimisationtoolenglish",
       "shops": {
@@ -58,6 +70,12 @@
           "url": "https://fishhwb.booth.pm/items/8914593",
           "price": "¥100+",
           "image": "https://booth.pximg.net/c/300x300_a2_g5/022a53cc-d25b-449e-b550-a9dcd7d1c89d/i/8914593/9ee63234-667a-4d26-8acb-4cb7eeac9da8_base_resized.jpg"
+        },
+        "jinxxy": {
+          "id": "jinxxy:Tc4s0",
+          "url": "https://jinxxy.com/OurFishOverlord/Tc4s0",
+          "price": "Free",
+          "image": "https://jinxxy-c.jinxxy-cdn.com/cdn-cgi/image/width=512,format=auto,onerror=redirect/e8687569-c81c-506c-9559-f5a6992923a0/4031250990865843691/1042208438751919104.jpeg"
         }
       }
     },
@@ -72,6 +90,12 @@
           "url": "https://fishhwb.booth.pm/items/7632728",
           "price": "¥3,200",
           "image": "https://booth.pximg.net/c/300x300_a2_g5/022a53cc-d25b-449e-b550-a9dcd7d1c89d/i/7632728/4b9d980c-2c9f-4f81-9753-d6ed05c5a1cc_base_resized.jpg"
+        },
+        "jinxxy": {
+          "id": "jinxxy:QzwoJ",
+          "url": "https://jinxxy.com/OurFishOverlord/QzwoJ",
+          "price": "$20",
+          "image": "https://jinxxy-c.jinxxy-cdn.com/cdn-cgi/image/width=512,format=auto,onerror=redirect/e8687569-c81c-506c-9559-f5a6992923a0/4031251586767390312/1042208502799116288.jpeg"
         }
       }
     },
@@ -86,6 +110,12 @@
           "url": "https://fishhwb.booth.pm/items/7500087",
           "price": "¥2,000",
           "image": "https://booth.pximg.net/c/300x300_a2_g5/022a53cc-d25b-449e-b550-a9dcd7d1c89d/i/7500087/92a6d024-5726-4f85-be8f-9a2b3f92afef_base_resized.jpg"
+        },
+        "jinxxy": {
+          "id": "jinxxy:WauJl",
+          "url": "https://jinxxy.com/OurFishOverlord/WauJl",
+          "price": "$13",
+          "image": "https://jinxxy-c.jinxxy-cdn.com/cdn-cgi/image/width=512,format=auto,onerror=redirect/e8687569-c81c-506c-9559-f5a6992923a0/4031251875494889117/1042208636910091264.jpeg"
         }
       }
     },
@@ -114,6 +144,12 @@
           "url": "https://fishhwb.booth.pm/items/7346869",
           "price": "Free",
           "image": "https://booth.pximg.net/c/300x300_a2_g5/022a53cc-d25b-449e-b550-a9dcd7d1c89d/i/7346869/049ef220-d414-4e29-bac2-7d519c4fe8ae_base_resized.jpg"
+        },
+        "jinxxy": {
+          "id": "jinxxy:raeZL",
+          "url": "https://jinxxy.com/OurFishOverlord/raeZL",
+          "price": "Free",
+          "image": "https://jinxxy-c.jinxxy-cdn.com/cdn-cgi/image/width=512,format=auto,onerror=redirect/e8687569-c81c-506c-9559-f5a6992923a0/4031247695006926741/1042208110563277824.jpeg"
         }
       }
     },
@@ -128,6 +164,12 @@
           "url": "https://fishhwb.booth.pm/items/7342746",
           "price": "Free",
           "image": "https://booth.pximg.net/c/300x300_a2_g5/022a53cc-d25b-449e-b550-a9dcd7d1c89d/i/7342746/fd5c37ae-6f03-428b-b821-459eadbe144f_base_resized.jpg"
+        },
+        "jinxxy": {
+          "id": "jinxxy:m1Qku",
+          "url": "https://jinxxy.com/OurFishOverlord/m1Qku",
+          "price": "Free",
+          "image": "https://jinxxy-c.jinxxy-cdn.com/cdn-cgi/image/width=512,format=auto,onerror=redirect/e8687569-c81c-506c-9559-f5a6992923a0/4031236062876534173/1042201187286891520.jpeg"
         }
       }
     }
