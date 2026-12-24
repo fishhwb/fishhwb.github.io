@@ -1,0 +1,4 @@
+{
+  "_how": "Only needed if the shop section fails to pair up a product that's on both shops. booth is the number at the end of the Booth link, jinxxy is the code at the end of the Jinxxy link. Example: {\"booth\": \"9229640\", \"jinxxy\": \"YDUAM\"}",
+  "pairs": []
+}
