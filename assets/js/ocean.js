@@ -223,7 +223,7 @@ export function initOcean() {
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-  let width = 0, height = 0, scale = 1, quality = 1;
+  let width = 0, height = 0, scale = 1, quality = 1, drawnQuality = 0;
   let particles = [], data = new Float32Array(0);
   let view = [0, 0, 0];
   let surface = 0;
@@ -231,12 +231,15 @@ export function initOcean() {
   const pointer = { x: -999, y: -999, dx: 0, dy: 0 };
 
   function resize() {
-    if (innerWidth !== width) {
-      particles = createParticles(innerWidth);
+    const { clientWidth, clientHeight } = canvas;
+    if (clientWidth === width && clientHeight === height && quality === drawnQuality) return;
+    if (clientWidth !== width) {
+      particles = createParticles(clientWidth);
       data = new Float32Array(particles.length * FLOATS);
     }
-    width = innerWidth;
-    height = innerHeight;
+    width = clientWidth;
+    height = clientHeight;
+    drawnQuality = quality;
     scale = Math.min(devicePixelRatio, 1.5, Math.sqrt(MAX_PIXELS / (width * height))) * quality;
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);

@@ -385,7 +385,7 @@ function setUpMenu() {
   });
 
   $('[data-buddy="dive"]', menu).addEventListener('click', () => {
-    const places = ['stream', 'videos', 'music', 'projects', 'models', 'updates', 'discord'];
+    const places = ['stream', 'videos', 'music', 'shop', 'projects', 'models', 'updates', 'discord'];
     document.getElementById(places[Math.floor(Math.random() * places.length)])
       .scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
   });

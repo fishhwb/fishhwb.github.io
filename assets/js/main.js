@@ -4,6 +4,7 @@
 import { initDive } from './dive.js';
 import { initEmbeds } from './embeds.js';
 import { initProjects } from './projects.js';
+import { initShop } from './shop.js';
 import { initWorlds } from './worlds.js';
 import { initGallery } from './gallery.js';
 import { initDevlog } from './devlog.js';
@@ -17,7 +18,7 @@ import { initBuddy } from './buddy.js';
 
 const features = [
   initEmbeds, initSeaLife, initOcean, initEffects, initSound, initSecrets, initBuddy,
-  initProjects, initWorlds, initGallery, initDevlog, initGuestbook,
+  initShop, initProjects, initWorlds, initGallery, initDevlog, initGuestbook,
   // last, so everything above hears the first depth event
   initDive,
 ];

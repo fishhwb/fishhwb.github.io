@@ -31,7 +31,7 @@ assert(scripts['effects.js'].includes('observerWorks'), 'reveal has a force-visi
 assert(index.indexOf('class="ocean"') > index.indexOf('</footer>'), 'canvas comes after the sections it paints over');
 
 // Each band starts on the colour the previous one ended on.
-const bands = ['.surface', '#stream', '.zone-1', '#videos', '#music', '.zone-2', '#projects', '#updates', '.abyss', '#guestbook'];
+const bands = ['.surface', '#stream', '.zone-1', '#videos', '#music', '#shop', '.zone-2', '#projects', '#updates', '.abyss', '#guestbook'];
 let previous = null;
 for (const band of bands) {
   const rule = css.match(new RegExp('^' + band.replace('.', '\\.') + '\\{background:linear-gradient\\(180deg in oklab,(.*)\\)\\}$', 'm'));
@@ -42,8 +42,17 @@ for (const band of bands) {
 }
 
 // Old deep links keep working.
-for (const id of ['projects', 'tools', 'worlds', 'code', 'models', 'updates', 'devlog', 'discord', 'music', 'videos', 'stream']) {
+for (const id of ['projects', 'tools', 'worlds', 'code', 'models', 'updates', 'devlog', 'discord', 'music', 'shop', 'videos', 'stream']) {
   assert(index.includes(`id="${id}"`), `#${id} still exists`);
+}
+
+// The shop data is sane, so a broken sync can't publish odd links.
+const shop = JSON.parse(read('assets/shop.json'));
+assert(shop.products.length > 0, 'shop has products');
+for (const { name, shops } of shop.products) {
+  assert(name && Object.keys(shops).length, 'every product has a name and a shop');
+  if (shops.booth) assert(shops.booth.url.startsWith('https://fishhwb.booth.pm/items/'), `${name} links to the Booth shop`);
+  if (shops.jinxxy) assert(shops.jinxxy.url.startsWith('https://jinxxy.com/OurFishOverlord/'), `${name} links to the Jinxxy shop`);
 }
 
 console.log('FISH HWB homepage checks passed.');

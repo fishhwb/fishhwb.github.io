@@ -52,6 +52,7 @@ export const LANTERN = `
 const TANKS = [
   ['#videos', 3, 0],
   ['#music', 4, 0],
+  ['#shop', 1, 2],
   ['#projects', 0, 4],
   ['#updates', 1, 2],
   ['.abyss', 3, 1],

@@ -2,9 +2,9 @@
 // and bubbles where you click. The water itself is in ocean.js.
 import { $$, el, lowPower, rand, reducedMotion } from './util.js';
 
-const REVEAL = '.sec-head, .discipline, .project-card, .world-card, .gallery-item, ' +
+const REVEAL = '.sec-head, .discipline, .project-card, .world-card, .shop-card, .gallery-item, ' +
   '.artist, .patreon, .post, .crew > div, .facts div, .zone span';
-const LIT = '.discipline, .project-card, .world-card, .gallery-item, .artist, .patreon';
+const LIT = '.discipline, .project-card, .world-card, .shop-card, .gallery-item, .artist, .patreon';
 const MAX_BUBBLES = 26;
 
 function pauseWhenHidden() {

@@ -120,7 +120,7 @@ function modelPreview(preview, item, observer) {
   preview.append(
     loader,
     el('span', 'model-loading', '3D preview loads when visible'),
-    el('span', 'model-hint', 'drag to orbit · wheel to zoom'),
+    el('span', 'model-hint', matchMedia('(pointer: coarse)').matches ? 'swipe to spin · pinch to zoom' : 'drag to orbit · wheel to zoom'),
     fullscreen,
   );
   observer.observe(preview);

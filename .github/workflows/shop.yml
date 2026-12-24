@@ -1,0 +1,41 @@
+# Copies the products on Booth and Jinxxy into assets/shop.json so new ones
+# show up in the Shop section of the site by themselves.
+name: Refresh shop products
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/update-shop.mjs'
+      - '.github/workflows/shop.yml'
+      - 'assets/shop-overrides.json'
+  schedule:
+    - cron: '37 4,10,16,22 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shop-products
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read both shops
+        run: node .github/scripts/update-shop.mjs
+      - name: Commit if anything changed
+        shell: bash
+        run: |
+          git add assets/shop.json
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh shop products"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
