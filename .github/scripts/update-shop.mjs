@@ -38,14 +38,15 @@ const cleanName = (name) => name.replace(/^\s*(\[[^\]]*\]\s*)+/, '').trim() || n
 const nameKey = (name) => cleanName(name).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const textKey = (text) => String(text || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '').slice(0, 60);
 
-// The first bit of the English description, cut at a sentence or a word.
+// One or two sentences from the English part of the description.
 function summarise(text) {
-  const intro = String(text || '')
+  const lines = String(text || '')
     .split(/[\u3040-\u30ff\u4e00-\u9fff]/)[0]
-    .split(/\n?\s*(?:Key )?Features?\s*:/i)[0]
-    .replace(/[#*_`]+/g, '').replace(/\s+/g, ' ').trim();
+    .split('\n').map((line) => line.replace(/[#*_`]+/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  // skip headings: the first proper line is long and has a sentence in it
+  const intro = lines.find((line) => line.length >= 40 && /[.!?](\s|$)/.test(line)) || lines.join(' ');
   if (intro.length <= 150) return intro;
-  const sentence = intro.slice(0, 150).match(/^.{50,}[.!?](?=\s)/);
+  const sentence = intro.slice(0, 151).match(/^.{40,}[.!?](?=\s)/);
   return sentence ? sentence[0] : intro.slice(0, 145).replace(/\s+\S*$/, '').replace(/[,;:\s]+$/, '') + '…';
 }
 
@@ -83,13 +84,6 @@ function* walk(value) {
   for (const child of Object.values(value)) yield* walk(child);
 }
 
-function jinxxyListings(html) {
-  const data = html.match(/<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s);
-  if (!data) throw new Error('Jinxxy page layout changed: no page data');
-  return [...walk(JSON.parse(data[1]))]
-    .filter((node) => node.user_username === JINXXY_USER && node.service === 'jinxxy' && node.url && node.name && !node.seller_nsfw);
-}
-
 const dollars = (offer) => {
   const value = (n) => (Number(n) ? `$${Number(n).toFixed(2).replace(/\.00$/, '')}` : 'Free');
   if (offer.price != null) return value(offer.price);
@@ -97,25 +91,28 @@ const dollars = (offer) => {
 };
 
 async function readJinxxy() {
-  const listings = new Map();
+  const urls = new Set();
+  const linkPattern = new RegExp(`href="/${JINXXY_USER}/([\\w-]+)"`, 'g');
   for (let page = 1; page <= MAX_PAGES; page++) {
-    const before = listings.size;
-    for (const node of jinxxyListings(await get(`${JINXXY_SHOP}/products?page=${page}`))) listings.set(node.id, node);
-    if (listings.size === before) break;
+    const before = urls.size;
+    const html = await get(`${JINXXY_SHOP}/products?page=${page}`);
+    for (const [, slug] of html.matchAll(linkPattern)) {
+      if (!['products', 'posts', 'lists'].includes(slug)) urls.add(`${JINXXY_SHOP}/${slug}`);
+    }
+    if (urls.size === before) break;
   }
+
   const products = [];
-  for (const node of listings.values()) {
-    const url = `${JINXXY_SHOP}/${node.url}`;
-    const html = await get(url);
-    const product = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
-      .flatMap(([, json]) => [...walk(JSON.parse(json))]).find((entry) => entry['@type'] === 'Product');
-    if (!product) throw new Error(`Jinxxy page layout changed: ${url}`);
+  for (const url of urls) {
+    // every product page describes itself in schema.org format for search engines
+    const blocks = (await get(url)).matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs);
+    const product = [...blocks].flatMap(([, json]) => [...walk(JSON.parse(json))]).find((entry) => entry['@type'] === 'Product');
+    if (!product) throw new Error(`no product details on ${url}`);
     products.push({
-      id: `jinxxy:${node.url}`,
-      name: cleanName(node.name),
+      id: `jinxxy:${url.split('/').pop()}`,
+      name: cleanName(product.name),
       description: product.description,
-      date: new Date(node.created_at).toISOString(),
-      image: (node.thumbnails?.[0]?.url || '').replace('/image/format=', '/image/width=512,format='),
+      image: String([product.image].flat()[0] || '').replace('/image/format=', '/image/width=512,format='),
       url,
       price: dollars([product.offers].flat()[0] || {}),
     });
@@ -162,7 +159,8 @@ function merge(booth, jinxxy, pairs) {
     return {
       name: main.name,
       summary: main.summary ?? summarise(text),
-      date: main.date,
+      // Jinxxy doesn't publish a date, so its own products count from when they first showed up here
+      date: main.date || seen.get(main.id) || new Date().toISOString(),
       match: textKey(text),
       shops: { ...(a && { booth: shopLink(a) }), ...(b && { jinxxy: shopLink(b) }) },
     };
@@ -172,6 +170,7 @@ function merge(booth, jinxxy, pairs) {
 }
 
 const previous = await readJSON(OUT, { products: [] });
+const seen = new Map(previous.products.flatMap((p) => Object.values(p.shops).map((shop) => [shop.id, p.date])));
 const overrides = await readJSON(OVERRIDES, { pairs: [] });
 const booth = await shopOrPrevious('booth', readBooth, previous.products);
 const jinxxy = await shopOrPrevious('jinxxy', readJinxxy, previous.products);
