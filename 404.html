@@ -54,7 +54,7 @@
 <script type="module">
   // Cube'z, tumbling slowly across the screen, well and truly lost
   import * as THREE from 'three';
-  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+  import { findMorphMesh, loadHWB, restingBox } from '/assets/js/model.js';
   const canvas = document.getElementById('drift');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -76,10 +76,9 @@
   size();
   addEventListener('resize', size);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  new GLTFLoader().load('/assets/cubez-head.glb', (gltf) => {
-    let mesh;
-    gltf.scene.traverse((o) => { if (o.morphTargetDictionary && !mesh) mesh = o; });
-    const box = mesh ? new THREE.Box3().setFromBufferAttribute(mesh.geometry.attributes.position) : new THREE.Box3().setFromObject(gltf.scene);
+  loadHWB('/assets/cubez-head.hwb', '/assets/cubez-head.hwb-key.txt').then((gltf) => {
+    const mesh = findMorphMesh(gltf.scene);
+    const box = restingBox(THREE, gltf.scene);
     const dim = box.getSize(new THREE.Vector3());
     gltf.scene.position.sub(box.getCenter(new THREE.Vector3()));
     const holder = new THREE.Group();

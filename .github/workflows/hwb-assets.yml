@@ -4,8 +4,7 @@ on:
     paths:
       - 'assets/3d/**'
       - 'assets/gallery.json'
-      - 'assets/site-v2.js'
-      - 'assets/sea.js'
+      - 'assets/js/**'
       - 'assets/hwb*.js'
       - 'hwb-tools/**'
       - 'tests/hwb-assets.test.cjs'
@@ -15,8 +14,7 @@ on:
     paths:
       - 'assets/3d/**'
       - 'assets/gallery.json'
-      - 'assets/site-v2.js'
-      - 'assets/sea.js'
+      - 'assets/js/**'
       - 'assets/hwb*.js'
       - 'hwb-tools/**'
       - 'tests/hwb-assets.test.cjs'
@@ -36,8 +34,7 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: |
-          node --check assets/site-v2.js
-          node --check assets/sea.js
+          for file in assets/js/*.js; do node --check "$file"; done
           node --check assets/hwb.js
           node --check assets/hwb-provenance.js
           node --check hwb-tools/tool.js

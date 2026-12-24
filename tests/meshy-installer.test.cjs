@@ -39,7 +39,7 @@ test("existing site and generator link to the same installer route", () => {
   assert.match(generator,/install_url: override\.install_url/);
   assert.match(generator,/browserInstall/);
   assert.match(generator,/install\/meshy\//);
-  assert.match(read("assets/site-v2.js"),/r\.install_url/);
+  assert.match(read("assets/js/projects.js"),/repo\.install_url/);
   assert.match(read("sitemap.xml"),/install\/meshy\//);
   assert.match(read("projects/dedzedofficial-meshy-importer-for-blender-unity/index.html"),/Install browser extension/);
 });
