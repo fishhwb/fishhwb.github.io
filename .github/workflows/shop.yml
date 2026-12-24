@@ -1,0 +1,22 @@
+name: Refresh shop products
+on:
+  push:
+    branches: [shop-sync]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA='FISHHWB-Website/2.4 (+https://fishhwb.github.io/)'
+          curl -s https://booth.pm/robots.txt | head -40
+          for u in https://fishhwb.booth.pm/items https://booth.pm/en/items/9229640.json https://jinxxy.com/OurFishOverlord/products https://jinxxy.com/OurFishOverlord/YDUAM; do
+            curl -sL -A "$UA" -o p.html -w "\n#### $u %{http_code} %{size_download}\n" "$u"
+            case $u in
+              *.json) head -c 2500 p.html;;
+              *booth*) grep -o '<li[^>]*item[^>]*>' p.html | head -2 | cut -c1-2500; grep -o 'data-item="[^"]*"' p.html | head -1 | cut -c1-2500;;
+              */products) grep -o '.\{600\}raeZL.\{900\}' p.html | head -3;  grep -oE 'https?:[^"\\ ]*jinxxy-cdn[^"\\ ]*' p.html | sort -u | head -20;;
+              *) grep -oE '<meta[^>]*(og:|description)[^>]*>' p.html; grep -oE '<script type="application/ld\+json">.{0,2500}' p.html | head -3;;
+            esac
+          done
