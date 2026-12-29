@@ -6,6 +6,34 @@
   },
   "products": [
     {
+      "name": "Wooly [Avatar]",
+      "summary": "Just a little sheep holding a staff with basic MMD blendshapes and different skin designs Good - PC Medium - Quest and IOS",
+      "date": "2026-12-29T22:22:31.246Z",
+      "match": "justalittlesheepholdingastaffwithbasicmmdblendshapesanddiffe",
+      "shops": {
+        "jinxxy": {
+          "id": "jinxxy:vjx3O",
+          "url": "https://jinxxy.com/OurFishOverlord/vjx3O",
+          "price": "$14",
+          "image": "https://jinxxy-c.jinxxy-cdn.com/cdn-cgi/image/width=512,format=auto,onerror=redirect/e8687569-c81c-506c-9559-f5a6992923a0/4063042476179457310/1058104102366662656.png"
+        }
+      }
+    },
+    {
+      "name": "Wooly [VRCHAT AVATAR]",
+      "summary": "A Cute Little Sheep Avatar holding a staff, a few basic MMD Blendshapes and different skins",
+      "date": "2026-12-29T19:26:22.000Z",
+      "match": "acutelittlesheepavatarholdingastaffafewbasicmmdblendshapesan",
+      "shops": {
+        "booth": {
+          "id": "booth:9566574",
+          "url": "https://fishhwb.booth.pm/items/9566574",
+          "price": "¥2,200",
+          "image": "https://booth.pximg.net/c/300x300_a2_g5/022a53cc-d25b-449e-b550-a9dcd7d1c89d/i/9566574/5e133ad3-1b67-45d7-9de8-b98a44f51549_base_resized.jpg"
+        }
+      }
+    },
+    {
       "name": "Companion System",
       "summary": "Give your avatar a personal pet or tiny companion that follows you everywhere!",
       "date": "2026-11-26T13:45:18.000Z",
