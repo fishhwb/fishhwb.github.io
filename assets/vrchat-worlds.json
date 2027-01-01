@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T12:59:17.642Z",
+  "updatedAt": "2027-01-01T13:50:30.636Z",
   "ownerUserId": "usr_97d57b9e-27fa-4fce-a1ce-218edb215ad2",
   "seedWorldIds": [
     "wrld_2e9d399f-749f-43a5-958c-a524ad3bec56",
@@ -10,14 +10,47 @@
     "wrld_b2350f58-8dd4-499e-ad26-a065114a4d39"
   ],
   "worldIds": [
+    "wrld_5ee23cc0-0821-49e2-82b6-0dd8b94d47f8",
     "wrld_ff5a8b4c-e722-4fd8-9fe1-01ce42925567",
     "wrld_c531ec2c-4a65-4695-8d5a-6b46100f45a5",
     "wrld_873faac1-2a30-4574-be0b-d1a5856f5402",
     "wrld_b2350f58-8dd4-499e-ad26-a065114a4d39",
-    "wrld_2e9d399f-749f-43a5-958c-a524ad3bec56",
-    "wrld_5ee23cc0-0821-49e2-82b6-0dd8b94d47f8"
+    "wrld_2e9d399f-749f-43a5-958c-a524ad3bec56"
   ],
   "worlds": [
+    {
+      "id": "wrld_5ee23cc0-0821-49e2-82b6-0dd8b94d47f8",
+      "name": "Virtual Ink",
+      "description": "Welcome to Virtual Ink‚ a fully functioning tattoo studio inside VRChatǃ Customise your avatar with your own unique tattoos‚ then take your finished texture map home with you to add the design to your avatar outside of VRChat․ What We Offer; - 5 Unique Tattoo Rooms‚ each equipped with its own tattoo gun and tools․ - Create your own custom tattoo designs․ - Personalise your avatar with unique artwork․ - Take your completed texture map with you to use on your own avatar․ Special Thanks˸ A huge thank you to Suzuki for helping me over the past year with updating scripts‚ improving systems and working on all the little things that make Virtual Ink run so much better․ Come in‚ get creative and make your avatar your ownǃ Welcome to Virtual Inkǃ",
+      "thumbnailImageUrl": "https://api.vrchat.cloud/api/1/image/file_ae146a99-5d20-4297-9a7c-6de666bd6324/4/256",
+      "imageUrl": "https://api.vrchat.cloud/api/1/file/file_ae146a99-5d20-4297-9a7c-6de666bd6324/4/file",
+      "capacity": 18,
+      "recommendedCapacity": 4,
+      "authorId": "usr_97d57b9e-27fa-4fce-a1ce-218edb215ad2",
+      "authorName": "DedZedOffishal",
+      "visits": 21951,
+      "favorites": 1498,
+      "popularity": 6,
+      "heat": 4,
+      "releaseStatus": "public",
+      "publicationDate": "2025-07-24T15:32:31.190Z",
+      "labsPublicationDate": "2025-07-22T08:01:41.295Z",
+      "platforms": [],
+      "tags": [
+        "author_tag_tattoo",
+        "author_tag_avatar",
+        "author_tag_tattoostudio",
+        "content_adult",
+        "author_tag_asmr",
+        "author_tag_artistic",
+        "system_approved",
+        "ai_none",
+        "system_monetized_world",
+        "system_updated_recently"
+      ],
+      "updatedAt": "2027-01-01T01:22:12.991Z",
+      "url": "https://vrchat.com/home/world/wrld_5ee23cc0-0821-49e2-82b6-0dd8b94d47f8"
+    },
     {
       "id": "wrld_ff5a8b4c-e722-4fd8-9fe1-01ce42925567",
       "name": "Greggs",
@@ -28,8 +61,8 @@
       "recommendedCapacity": 12,
       "authorId": "usr_97d57b9e-27fa-4fce-a1ce-218edb215ad2",
       "authorName": "DedZedOffishal",
-      "visits": 9181,
-      "favorites": 212,
+      "visits": 9310,
+      "favorites": 213,
       "popularity": 5,
       "heat": 4,
       "releaseStatus": "public",
@@ -60,7 +93,7 @@
       "recommendedCapacity": 16,
       "authorId": "usr_97d57b9e-27fa-4fce-a1ce-218edb215ad2",
       "authorName": "DedZedOffishal",
-      "visits": 826,
+      "visits": 828,
       "favorites": 29,
       "popularity": 4,
       "heat": 2,
@@ -92,10 +125,10 @@
       "recommendedCapacity": 16,
       "authorId": "usr_97d57b9e-27fa-4fce-a1ce-218edb215ad2",
       "authorName": "DedZedOffishal",
-      "visits": 961,
+      "visits": 965,
       "favorites": 43,
       "popularity": 4,
-      "heat": 1,
+      "heat": 2,
       "releaseStatus": "public",
       "publicationDate": "2025-08-19T07:47:48.972Z",
       "labsPublicationDate": "2025-02-18T05:30:59.652Z",
@@ -152,8 +185,8 @@
       "recommendedCapacity": 16,
       "authorId": "usr_97d57b9e-27fa-4fce-a1ce-218edb215ad2",
       "authorName": "DedZedOffishal",
-      "visits": 46625,
-      "favorites": 1966,
+      "visits": 46638,
+      "favorites": 1965,
       "popularity": 6,
       "heat": 3,
       "releaseStatus": "public",
@@ -171,36 +204,6 @@
       ],
       "updatedAt": "2026-02-24T23:34:43.347Z",
       "url": "https://vrchat.com/home/world/wrld_2e9d399f-749f-43a5-958c-a524ad3bec56"
-    },
-    {
-      "id": "wrld_5ee23cc0-0821-49e2-82b6-0dd8b94d47f8",
-      "name": "Marked Realms",
-      "description": "Marked Realms is a actually fully working Tattoo Studio where you can tattoo on your friends and even strangers‚ claim one of the 8 tables and start designing․ There are plans for more this project and those will be coming more in the future so please check it out before stuff changes Marked Realms は、実際に完全に機能するタトゥースタジオです。友達や見知らぬ人にタトゥーを入れることができ、8つのテーブルのいずれかを確保してデザインを始められます。 このプロジェクトには今後さらに多くの計画があり、将来的に追加されていく予定なので、変更が入る前にぜひチェックしてみてください。",
-      "thumbnailImageUrl": "https://api.vrchat.cloud/api/1/image/file_ae146a99-5d20-4297-9a7c-6de666bd6324/3/256",
-      "imageUrl": "https://api.vrchat.cloud/api/1/file/file_ae146a99-5d20-4297-9a7c-6de666bd6324/3/file",
-      "capacity": 32,
-      "recommendedCapacity": 32,
-      "authorId": "usr_97d57b9e-27fa-4fce-a1ce-218edb215ad2",
-      "authorName": "DedZedOffishal",
-      "visits": 21754,
-      "favorites": 1493,
-      "popularity": 6,
-      "heat": 2,
-      "releaseStatus": "public",
-      "publicationDate": "2025-07-24T15:32:31.190Z",
-      "labsPublicationDate": "2025-07-22T08:01:41.295Z",
-      "platforms": [],
-      "tags": [
-        "author_tag_tattoo",
-        "author_tag_avatar",
-        "author_tag_tattoostudio",
-        "content_adult",
-        "author_tag_asmr",
-        "author_tag_artistic",
-        "system_approved"
-      ],
-      "updatedAt": "2026-02-06T19:38:09.129Z",
-      "url": "https://vrchat.com/home/world/wrld_5ee23cc0-0821-49e2-82b6-0dd8b94d47f8"
     }
   ]
 }
